@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090f1c">
+<title>MLBB HUB</title>
+<style>
+:root{--bg:#090b1b;--panel:#14152b;--panel2:#1d1c3b;--line:#38345e;--text:#f4f1ff;--muted:#aaa8c7;--gold:#e8bd68;--blue:#9a8cff;--green:#6ed6ae}
+*{box-sizing:border-box}body{margin:0;background:
+radial-gradient(ellipse at 50% -12%,rgba(61,105,157,.42),transparent 46%),
+radial-gradient(ellipse at 88% 34%,rgba(178,128,58,.16),transparent 32%),
+linear-gradient(180deg,rgba(5,10,19,.78),rgba(5,10,19,.96)),
+repeating-linear-gradient(125deg,transparent 0 86px,rgba(173,151,255,.018) 87px 88px),
+#09091a;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;position:relative}
+body:before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background-image:linear-gradient(180deg,rgba(7,8,24,.72),rgba(7,8,24,.91)),url("https://en.moonton.com/upload/image/20261204/9ad24c386a99d27419377bd90eb6c881.PNG");background-repeat:no-repeat;background-size:100% 100%,min(54vw,650px) auto;background-position:center,right -8vw top 105px;opacity:.25}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(circle at 50% 40%,transparent 0 18%,rgba(0,0,0,.2) 48%,rgba(0,0,0,.66) 100%),linear-gradient(135deg,transparent 48%,rgba(216,173,98,.045) 49%,transparent 50%);opacity:.95}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f4d38d,#a66b2d);display:grid;place-items:center;color:#111827;font-weight:1000;font-size:17px;box-shadow:0 8px 30px #d9a64b33}.brand h1{font-size:18px;margin:0;letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}.top-actions{display:flex;gap:8px}.ghost,.lang{border:1px solid var(--line);background:#111b2c;color:var(--text);border-radius:11px;padding:10px 12px}.hero{border:1px solid #66569a;border-radius:18px;padding:23px;position:relative;overflow:hidden;background:
+linear-gradient(90deg,rgba(7,14,26,.96) 0%,rgba(10,22,39,.88) 54%,rgba(10,18,31,.68) 100%),
+radial-gradient(ellipse at 78% 35%,rgba(215,166,82,.36),transparent 38%),
+linear-gradient(135deg,#263f60,#101827 72%);margin-bottom:22px;box-shadow:0 22px 65px rgba(0,0,0,.28)}
+.hero:before{content:"";position:absolute;right:5%;top:12%;width:170px;height:170px;border:1px solid rgba(177,151,255,.20);border-radius:50%;box-shadow:0 0 0 18px rgba(177,151,255,.025),inset 0 0 45px rgba(177,151,255,.07)}
+.hero:after{content:"";position:absolute;right:12%;top:20%;width:90px;height:90px;border:1px solid rgba(232,189,104,.28);transform:rotate(45deg);border-radius:18px}.hero:after{content:"";position:absolute;right:12%;top:20%;width:74px;height:74px;border:1px solid rgba(232,189,104,.22);transform:rotate(45deg);border-radius:14px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:12px 0 9px;max-width:620px}.hero p{color:#bac8dc;line-height:1.55;max-width:520px;margin:0 0 18px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:linear-gradient(135deg,#f2d18b,#c28b42);border:0;color:#172033;font-weight:800;padding:12px 16px;border-radius:12px}.secondary{background:#ffffff0c;border:1px solid #65748b;color:var(--text);padding:12px 16px;border-radius:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 24px}.stat{background:#15152d;border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 13px}.section-head h3{font-size:18px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.link{background:none;border:0;color:var(--gold);font-weight:700}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:linear-gradient(145deg,rgba(35,31,72,.94),rgba(14,15,36,.98));border:1px solid #403a70;border-radius:14px;padding:15px;min-height:112px;text-align:left;color:var(--text);position:relative;overflow:hidden;transition:transform .18s,border-color .18s,background .18s}
+.tile:active{transform:scale(.98)}
+.tile:after{content:"";position:absolute;width:75px;height:75px;border:1px solid rgba(232,189,104,.12);border-radius:22px;right:-30px;top:-28px;transform:rotate(35deg)}
+.tile .ico{width:36px;height:36px;border:1px solid rgba(232,189,104,.48);border-radius:10px;display:grid;place-items:center;color:#f4d995;font-size:15px;font-weight:900;letter-spacing:-1px;margin-bottom:12px;position:relative;background:linear-gradient(145deg,rgba(130,102,214,.25),rgba(232,189,104,.10));box-shadow:inset 0 0 12px rgba(177,151,255,.10)}
+.tile .ico:before{content:""}
+.tile .ico:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,230,175,.12);border-radius:7px;pointer-events:none}
+.tile:nth-child(2) .ico:before{content:"✧"}.tile:nth-child(3) .ico:before{content:"✦"}.tile:nth-child(4) .ico:before{content:"❖"}.tile:nth-child(5) .ico:before{content:"✧"}.tile:nth-child(6) .ico:before{content:"★"}.tile b{display:block;font-size:13px}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:5px}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;border:1px solid var(--line);background:#111b2c;color:var(--muted);padding:9px 13px;border-radius:30px;font-size:12px}.chip.active{background:#d8ad62;color:#172033;border-color:#d8ad62;font-weight:800}.search{width:100%;background:#15152d;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none;margin:12px 0}.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero-card{background:#17172f;border:1px solid var(--line);border-radius:15px;overflow:hidden;text-align:left;color:var(--text);padding:0}.portrait{height:105px;background:
+radial-gradient(circle at 50% 35%,rgba(232,189,104,.22),transparent 30%),
+linear-gradient(145deg,#304c70,#17253a 68%,#101827);display:grid;place-items:center;font-size:0;position:relative;overflow:hidden}
+.portrait:before{content:"";width:54px;height:54px;border:1px solid rgba(232,189,104,.58);border-radius:16px;transform:rotate(45deg);box-shadow:0 0 24px rgba(151,111,255,.18),inset 0 0 18px rgba(232,189,104,.10);background:linear-gradient(135deg,rgba(151,111,255,.20),rgba(232,189,104,.10))}
+.portrait:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,#0b1220d9,transparent)}.portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1220aa,transparent 75%)}.hero-info{padding:10px}.hero-info b{font-size:13px}.hero-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.tag{display:inline-block;color:var(--gold);font-size:9px;margin-top:7px;text-transform:uppercase;letter-spacing:1px}.content-card{background:#17172f;border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}.content-card h4{margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#26344a;color:#b9cce8}.item-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.item{background:#28234d;border:1px solid #4b4278;border-radius:10px;padding:9px 11px;font-size:12px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#0b0b20f5;border-top:1px solid #37315f;backdrop-filter:blur(18px);display:flex;justify-content:center;z-index:5;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.tabbar{width:min(700px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.tab{border:0;background:none;color:#8192ab;font-size:10px;padding:7px 2px;border-radius:10px}.tab span{display:inline-grid;place-items:center;min-width:29px;height:27px;padding:0 5px;font-size:17px;margin-bottom:4px;border:1px solid rgba(232,189,104,.22);border-radius:9px;background:linear-gradient(145deg,#1d2b41,#101a2a);color:#e8c77e;box-shadow:inset 0 0 10px rgba(232,189,104,.07)}.tab.active span{border-color:#d8ad6277;background:linear-gradient(145deg,#5c482b66,#18253a);box-shadow:0 0 13px #d8ad6222,inset 0 0 10px #d8ad6222}.tab.active{color:var(--gold);background:#d8ad6214}.page{display:none}.page.active{display:block}.back{background:none;border:0;color:var(--gold);padding:8px 0;margin-bottom:8px}.hero-detail{background:linear-gradient(135deg,#30265f,#17172f);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}.hero-detail .big{font-size:55px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #7563a8;background:linear-gradient(135deg,#393064,#1b1a3b);color:#f5e5bd;border-radius:10px;padding:10px 13px;font-weight:700;font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#d8ad6210;color:#c7d3e4;font-size:12px;line-height:1.5;border-radius:0 9px 9px 0}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.footer{text-align:center;color:#667790;font-size:10px;margin:28px 0}
+@media(min-width:700px){.heroes{grid-template-columns:repeat(5,1fr)}.quick{grid-template-columns:repeat(6,1fr)}.portrait{height:140px}.app{padding-top:25px}.hero{padding:34px}.stat strong{font-size:26px}}
+@media(max-width:380px){.quick{grid-template-columns:repeat(2,1fr)}.heroes{grid-template-columns:repeat(2,1fr)}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:18px}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="./config.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">MH</div><div><h1>MLBB HUB</h1><small>MOBILE LEGENDS COMPANION</small></div></div>
+ <div class="top-actions"><button class="lang" id="langBtn">RU / EN</button><button class="ghost" aria-label="Регистрация" onclick="showPage('team')">＋ <span data-i18n="signUpShort">Профиль</span></button></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">ТВОЯ БАЗА ЗНАНИЙ MLBB</div>
+  <h2 data-i18n="welcome">Играй умнее.<br>Побеждай вместе.</h2>
+  <p data-i18n="intro">Герои, сборки, аналитика профессиональной сцены и поиск команды — в одном месте.</p>
+  <div class="hero-actions"><button class="primary" onclick="showPage('heroes')" data-i18n="explore">Изучить героев</button><button class="secondary" onclick="showPage('team')" data-i18n="find">Найти команду</button></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>6</strong><span data-i18n="roles">Ролей</span></div>
+  <div class="stat"><strong>RU / EN</strong><span data-i18n="languages">Языка интерфейса</span></div>
+  <div class="stat"><strong>1.0</strong><span data-i18n="version">Версия проекта</span></div>
+ </div>
+ <div class="section-head"><div><h3 data-i18n="modules">Разделы приложения</h3><p data-i18n="modulesSub">Всё необходимое для твоей игры</p></div></div>
+ <div class="quick">
+  <button class="tile" onclick="showPage('heroes')"><div class="ico">H</div><b data-i18n="heroes">Герои</b><small data-i18n="heroesSub">Каталог и способности</small></button>
+  <button class="tile" onclick="showPage('builds')"><div class="ico">B</div><b data-i18n="builds">Сборки</b><small data-i18n="buildsSub">Предметы и эмблемы</small></button>
+  <button class="tile" onclick="showPage('pro')"><div class="ico">P</div><b data-i18n="pro">Pro-аналитика</b><small data-i18n="proSub">Пики и баны турниров</small></button>
+  <button class="tile" onclick="showPage('team')"><div class="ico">T</div><b data-i18n="team">Тиммейты</b><small data-i18n="teamSub">Найди напарников</small></button>
+  <button class="tile" onclick="showPage('guides')"><div class="ico">G</div><b data-i18n="guides">Гайды</b><small data-i18n="guidesSub">Линии и тактика</small></button>
+  <button class="tile" onclick="showPage('tiktok')"><div class="ico">S</div><b data-i18n="tiktok">TikTok Studio</b><small data-i18n="tiktokSub">Идеи для роликов</small></button>
+ </div>
+ <div class="section-head"><div><h3 data-i18n="featured">Герои для изучения</h3><p data-i18n="featuredSub">Демонстрационный каталог</p></div><button class="link" onclick="showPage('heroes')" data-i18n="all">Все →</button></div>
+ <div class="heroes" id="featuredHeroes"></div>
+</section>
+<section id="heroes" class="page">
+ <div class="section-head"><div><h3 data-i18n="heroCatalog">Каталог героев</h3><p data-i18n="heroCatalogSub">Выбери героя, чтобы открыть его профиль</p></div></div>
+ <input class="search" id="heroSearch" placeholder="Поиск героя / Search hero" oninput="renderHeroes()">
+ <div class="filters" id="roleFilters"></div>
+ <div class="heroes" id="heroGrid"></div>
+</section>
+<section id="detail" class="page">
+ <button class="back" onclick="showPage('heroes')">← <span data-i18n="back">Назад к героям</span></button>
+ <div id="heroDetail"></div>
+</section>
+<section id="builds" class="page">
+ <div class="section-head"><div><h3 data-i18n="buildTitle">Сборки и предметы</h3><p data-i18n="buildSub">Подборки с пояснениями</p></div></div>
+ <div class="notice" data-i18n="demoNotice">Демонстрационные рекомендации. Перед публикацией проверяй их по текущему патчу и матчапу.</div>
+ <div id="buildList"></div>
+</section>
+<section id="pro" class="page">
+ <div class="section-head"><div><h3 data-i18n="proTitle">Профессиональная аналитика</h3><p data-i18n="proDesc">Турнирные данные должны иметь источник и период</p></div></div>
+ <div class="content-card"><div class="row"><h4 data-i18n="dataIntegrity">Проверяемость данных</h4><span class="pill">DATA FIRST</span></div><p class="muted" data-i18n="proExplain">Мы будем хранить турнир, сезон, регион, число матчей, пики, баны и победы. Пока источник не подключён, не показываем выдуманные проценты.</p></div>
+ <div class="content-card"><h4 data-i18n="metrics">Метрики героя</h4><p class="muted">Pick rate · Ban rate · Win rate · Matches played · First pick · Role flexibility</p></div>
+ <div class="empty" data-i18n="noPro">Проверенная статистика появится после подключения источника данных.</div>
+</section>
+<section id="team" class="page">
+ <div class="section-head"><div><h3 data-i18n="teamTitle">Поиск тиммейтов</h3><p data-i18n="teamDesc">Создай профиль и оставь Telegram для связи</p></div></div>
+ <div class="content-card">
+  <div class="row"><h4 data-i18n="registrationTitle">Регистрация игрока</h4><span class="pill">PLAYER ID</span></div>
+  <p class="muted" data-i18n="registrationDesc">Заполни игровую карточку. Пароль и номер телефона не нужны.</p>
+  <label class="muted" for="playerName" data-i18n="nickname">Игровой ник</label><input class="search" id="playerName" maxlength="24" placeholder="Your in-game nickname">
+  <label class="muted" for="telegramName" data-i18n="telegramLabel">Telegram username</label><input class="search" id="telegramName" maxlength="32" placeholder="@username">
+  <label class="muted" for="playerRank" data-i18n="rank">Ранг</label><select class="search" id="playerRank"><option>Warrior</option><option>Elite</option><option>Master</option><option>Grandmaster</option><option>Epic</option><option>Legend</option><option>Mythic</option><option>Mythical Honor</option><option>Mythical Glory</option><option>Mythical Immortal</option></select>
+  <label class="muted" for="playerRole" data-i18n="preferredRole">Предпочитаемая линия</label><select class="search" id="playerRole"><option>Jungle</option><option>EXP Lane</option><option>Mid Lane</option><option>Gold Lane</option><option>Roam</option></select>
+  <label class="muted" for="playerServer" data-i18n="serverLabel">Сервер / регион</label><select class="search" id="playerServer"><option>Asia</option><option>Europe</option><option>Middle East</option><option>North America</option><option>Other</option></select>
+  <label class="muted" for="playerHero" data-i18n="mainHeroLabel">Любимый герой</label><input class="search" id="playerHero" maxlength="24" placeholder="Main hero">
+  <button class="primary" onclick="createPlayer()" data-i18n="saveProfile">Сохранить профиль</button>
+  <button class="secondary" style="margin-left:6px" onclick="clearPlayer()" data-i18n="clearProfile">Удалить мой профиль с этого устройства</button>
+ </div>
+ <div class="section-head"><div><h3 data-i18n="myProfileTitle">Моя карточка</h3><p data-i18n="myProfileDesc">Сохраняется в этом браузере</p></div></div>
+ <div id="playerCard"><div class="empty" data-i18n="noProfile">Пока нет профиля. Заполни форму выше.</div></div>
+ <div class="section-head"><div><h3>Игроки сообщества / Community players</h3><p>Общие анкеты пользователей MLBB HUB</p></div><button class="secondary" onclick="loadPlayerDirectory()">Обновить</button></div>
+ <div id="directoryStatus" class="notice">Для общего списка настрой Supabase и открой Mini App внутри Telegram.</div>
+ <div id="playerDirectory"></div>
+ <div class="notice" data-i18n="teamNotice">Пока профиль хранится только на этом устройстве. Чтобы все игроки видели общую базу, нужен сервер и база данных. Telegram username будет открывать личный чат.</div>
+ <p class="muted" data-i18n="privacyNote">Указывай только игровой ник и Telegram username. Не публикуй номер телефона, пароль, настоящее имя или личные данные.</p>
+</section>
+<section id="guides" class="page">
+ <div class="section-head"><div><h3 data-i18n="guideTitle">Линии и основы игры</h3><p data-i18n="guideDesc">Короткие ориентиры для каждой позиции</p></div></div>
+ <div id="guideList"></div>
+</section>
+<section id="tiktok" class="page">
+ <div class="section-head"><div><h3 data-i18n="studioTitle">TikTok Studio</h3><p data-i18n="studioDesc">Идеи контента на основе базы MLBB HUB</p></div></div>
+ <div class="content-card"><h4 data-i18n="idea1">Сборка героя за 30 секунд</h4><p class="muted" data-i18n="idea1d">Покажи роль героя, основные предметы, эмблему и один ситуационный предмет.</p></div>
+ <div class="content-card"><h4 data-i18n="idea2">Кого выбрать против...</h4><p class="muted" data-i18n="idea2d">Разбери контрпик, объясни матчап и покажи, как играть на линии.</p></div>
+ <div class="content-card"><h4 data-i18n="idea3">Профи vs обычный ранг</h4><p class="muted" data-i18n="idea3d">Сравни профессиональный драфт с соло-очередью, указывая турнир и патч.</p></div>
+ <div class="content-card"><h4 data-i18n="scriptTemplate">Шаблон сценария</h4><p class="muted" id="scriptText">«Хочешь лучше играть на этом герое? Вот три вещи, которые нужно знать…»</p><button class="secondary" onclick="copyScript()" data-i18n="copyScript">Скопировать сценарий</button></div>
+</section>
+</main>
+<div class="footer">MLBB HUB · FAN-MADE COMPANION · NOT AFFILIATED WITH MOONTON</div>
+</div>
+<nav class="tabs"><div class="tabbar">
+ <button class="tab active" data-page="home" onclick="showPage('home')"><span>⌂</span><b data-i18n="navHome">Главная</b></button>
+ <button class="tab" data-page="heroes" onclick="showPage('heroes')"><span>⚔</span><b data-i18n="navHeroes">Герои</b></button>
+ <button class="tab" data-page="builds" onclick="showPage('builds')"><span>◈</span><b data-i18n="navBuilds">Сборки</b></button>
+ <button class="tab" data-page="team" onclick="showPage('team')"><span>♧</span><b data-i18n="navTeam">Команда</b></button>
+ <button class="tab" data-page="tiktok" onclick="showPage('tiktok')"><span>▷</span><b data-i18n="navStudio">Studio</b></button>
+</div></nav>
+<script>
+const heroes=[
+{id:'miya',name:'Miya',ru:'Мия',role:'Marksman',emoji:'🏹',lane:'Gold Lane',difficulty:'Easy',desc:'Стрелок, который усиливает скорость атак и становится опаснее в затяжных боях.',skills:'Ускорение атак · массовая атака · скрытность и снятие эффектов контроля',tips:'Фарми безопасно, следи за позиционированием и сохраняй ультимейт для выхода из опасной ситуации.',items:['Swift Boots','Haas’s Claws','Berserker’s Fury','Windtalker','Malefic Roar','Immortality'],spell:'Inspire / Flicker',emblem:'Marksman'},
+{id:'tigreal',name:'Tigreal',ru:'Тигрил',role:'Tank',emoji:'🛡️',lane:'Roam',difficulty:'Easy',desc:'Танк с мощным контролем, способный инициировать командные сражения.',skills:'Подбрасывание · отталкивание · массовый контроль',tips:'Ищи момент для командной инициации, проверяй позицию союзников и не начинай бой в одиночку.',items:['Tough Boots','Dominance Ice','Athena’s Shield','Antique Cuirass','Immortality','Radiant Armor'],spell:'Flicker',emblem:'Tank'},
+{id:'eudora',name:'Eudora',ru:'Эйдора',role:'Mage',emoji:'⚡',lane:'Mid Lane',difficulty:'Easy',desc:'Маг с сильным взрывным уроном по одной цели.',skills:'Оглушение · усиление урона · магический взрыв',tips:'Следи за кустами и выбирай уязвимые цели. Не трать контроль без необходимости.',items:['Arcane Boots','Genius Wand','Holy Crystal','Divine Glaive','Blood Wings','Winter Crown'],spell:'Flicker',emblem:'Mage'},
+{id:'zilong',name:'Zilong',ru:'Зилонг',role:'Fighter',emoji:'🐉',lane:'EXP Lane',difficulty:'Easy',desc:'Боец, который хорошо преследует одиночные цели и быстро продавливает линии.',skills:'Подбрасывание · рывок к цели · ускорение',tips:'Используй давление на боковую линию и выбирай безопасные моменты для сплит-пуша.',items:['Tough Boots','War Axe','Haas’s Claws','Blade of Despair','Malefic Roar','Immortality'],spell:'Inspire / Flicker',emblem:'Assassin'},
+{id:'nana',name:'Nana',ru:'Нана',role:'Support',emoji:'✨',lane:'Mid Lane',difficulty:'Easy',desc:'Маг поддержки с контролем зоны и возможностью мешать вражеским атакам.',skills:'Замедление · превращение противника · зональный урон',tips:'Держись рядом с командой, контролируй проходы и сохраняй навыки для защиты союзников.',items:['Arcane Boots','Glowing Wand','Genius Wand','Divine Glaive','Holy Crystal','Winter Crown'],spell:'Flicker',emblem:'Mage'},
+{id:'saber',name:'Saber',ru:'Сабер',role:'Assassin',emoji:'🗡️',lane:'Jungle',difficulty:'Easy',desc:'Убийца, специализирующийся на быстром устранении уязвимых целей.',skills:'Снижение защиты · рывок · контроль и взрывной урон',tips:'Выбирай изолированные цели и следи за картой. Не начинай атаку, если команда не готова продолжить.',items:['Tough Boots','Hunter Strike','Blade of the Heptaseas','Malefic Roar','Blade of Despair','Immortality'],spell:'Retribution',emblem:'Assassin'}
+];
+const roles=['All','Tank','Fighter','Assassin','Mage','Marksman','Support'];
+let role='All',lang='ru',currentHero=null;
+const tr={
+ru:{eyebrow:'ТВОЯ БАЗА ЗНАНИЙ MLBB',welcome:'Играй умнее.<br>Побеждай вместе.',intro:'Герои, сборки, аналитика профессиональной сцены и поиск команды — в одном месте.',explore:'Изучить героев',find:'Найти команду',roles:'Ролей',languages:'Языка интерфейса',version:'Версия проекта',modules:'Разделы приложения',modulesSub:'Всё необходимое для твоей игры',heroes:'Герои',heroesSub:'Каталог и способности',builds:'Сборки',buildsSub:'Предметы и эмблемы',pro:'Pro-аналитика',proSub:'Пики и баны турниров',team:'Тиммейты',teamSub:'Найди напарников',guides:'Гайды',guidesSub:'Линии и тактика',tiktok:'TikTok Studio',tiktokSub:'Идеи для роликов',featured:'Герои для изучения',featuredSub:'Демонстрационный каталог',all:'Все →',heroCatalog:'Каталог героев',heroCatalogSub:'Выбери героя, чтобы открыть его профиль',back:'Назад к героям',buildTitle:'Сборки и предметы',buildSub:'Подборки с пояснениями',demoNotice:'Демонстрационные рекомендации. Перед публикацией проверяй их по текущему патчу и матчапу.',proTitle:'Профессиональная аналитика',proDesc:'Турнирные данные должны иметь источник и период',dataIntegrity:'Проверяемость данных',proExplain:'Мы будем хранить турнир, сезон, регион, число матчей, пики, баны и победы. Пока источник не подключён, не показываем выдуманные проценты.',metrics:'Метрики героя',noPro:'Проверенная статистика появится после подключения источника данных.',teamTitle:'Поиск тиммейтов',teamDesc:'Создай профиль и оставь Telegram для связи',registrationTitle:'Регистрация игрока',registrationDesc:'Заполни игровую карточку. Пароль и номер телефона не нужны.',signUpShort:'Профиль',telegramLabel:'Telegram username',serverLabel:'Сервер / регион',mainHeroLabel:'Любимый герой',saveProfile:'Сохранить профиль',clearProfile:'Удалить мой профиль с этого устройства',myProfileTitle:'Моя карточка',myProfileDesc:'Сохраняется в этом браузере',noProfile:'Пока нет профиля. Заполни форму выше.',messageTelegram:'Написать в Telegram',addTelegramHint:'Добавь Telegram username, чтобы с тобой могли связаться',savedOnDevice:'Профиль сохранён на этом устройстве',privacyNote:'Указывай только игровой ник и Telegram username. Не публикуй номер телефона, пароль, настоящее имя или личные данные.',nickname:'Игровой ник',rank:'Ранг',preferredRole:'Предпочитаемая линия',teamNotice:'Пока профиль хранится только на этом устройстве. Чтобы все игроки видели общую базу, нужен сервер и база данных. Telegram username будет открывать личный чат.',guideTitle:'Линии и основы игры',guideDesc:'Короткие ориентиры для каждой позиции',studioTitle:'TikTok Studio',studioDesc:'Идеи контента на основе базы MLBB HUB',idea1:'Сборка героя за 30 секунд',idea1d:'Покажи роль героя, основные предметы, эмблему и один ситуационный предмет.',idea2:'Кого выбрать против...',idea2d:'Разбери контрпик, объясни матчап и покажи, как играть на линии.',idea3:'Профи vs обычный ранг',idea3d:'Сравни профессиональный драфт с соло-очередью, указывая турнир и патч.',scriptTemplate:'Шаблон сценария',copyScript:'Скопировать сценарий',navHome:'Главная',navHeroes:'Герои',navBuilds:'Сборки',navTeam:'Команда',navStudio:'Studio',empty:'Герои не найдены',items:'Предметы',spell:'Заклинание',emblem:'Эмблема',tips:'Советы по игре',skills:'Способности',lane:'Линия',difficulty:'Сложность'},
+en:{eyebrow:'YOUR MLBB KNOWLEDGE BASE',welcome:'Play smarter.<br>Win together.',intro:'Heroes, builds, pro-scene analytics and teammate finder — all in one place.',explore:'Explore heroes',find:'Find a team',roles:'Roles',languages:'Interface languages',version:'Project version',modules:'App sections',modulesSub:'Everything you need for the game',heroes:'Heroes',heroesSub:'Roster and abilities',builds:'Builds',buildsSub:'Items and emblems',pro:'Pro analytics',proSub:'Tournament picks and bans',team:'Teammates',teamSub:'Find your squad',guides:'Guides',guidesSub:'Lanes and tactics',tiktok:'TikTok Studio',tiktokSub:'Video ideas',featured:'Featured heroes',featuredSub:'Demo roster',all:'All →',heroCatalog:'Hero catalog',heroCatalogSub:'Select a hero to open their profile',back:'Back to heroes',buildTitle:'Builds and items',buildSub:'Suggested setups with explanations',demoNotice:'Demo recommendations. Verify against the current patch and matchup before publishing.',proTitle:'Professional analytics',proDesc:'Tournament data must include a source and date range',dataIntegrity:'Data integrity',proExplain:'We will track tournament, season, region, matches, picks, bans and wins. No invented percentages while a source is not connected.',metrics:'Hero metrics',noPro:'Verified statistics will appear after a data source is connected.',teamTitle:'Find teammates',teamDesc:'Create a profile and add Telegram for contact',registrationTitle:'Player registration',registrationDesc:'Create your player card. No password or phone number needed.',signUpShort:'Profile',telegramLabel:'Telegram username',serverLabel:'Server / region',mainHeroLabel:'Main hero',saveProfile:'Save profile',clearProfile:'Delete my profile from this device',myProfileTitle:'My player card',myProfileDesc:'Saved in this browser',noProfile:'No profile yet. Fill out the form above.',messageTelegram:'Message on Telegram',addTelegramHint:'Add a Telegram username so teammates can contact you',savedOnDevice:'Profile saved on this device',privacyNote:'Share only your in-game nickname and Telegram username. Do not post your phone number, password, real name or private details.',nickname:'Player nickname',rank:'Rank',preferredRole:'Preferred role',teamNotice:'Your profile is currently stored only on this device. A shared player directory needs a server and database. Telegram username opens a direct chat.',guideTitle:'Lanes and game basics',guideDesc:'Quick role fundamentals',studioTitle:'TikTok Studio',studioDesc:'Content ideas powered by MLBB HUB',idea1:'Hero build in 30 seconds',idea1d:'Show the role, core items, emblem and one situational item.',idea2:'Who counters this hero?',idea2d:'Explain the matchup and demonstrate how to play the lane.',idea3:'Pro draft vs ranked',idea3d:'Compare a pro draft with solo queue, naming the tournament and patch.',scriptTemplate:'Script template',copyScript:'Copy script',navHome:'Home',navHeroes:'Heroes',navBuilds:'Builds',navTeam:'Team',navStudio:'Studio',empty:'No heroes found',items:'Items',spell:'Battle spell',emblem:'Emblem',tips:'Gameplay tips',skills:'Abilities',lane:'Lane',difficulty:'Difficulty'}
+};
+function T(k){return tr[lang][k]||k}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='heroes')renderHeroes()}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>el.innerHTML=T(el.dataset.i18n));document.getElementById('langBtn').textContent=lang==='ru'?'RU / EN':'EN / RU';renderHeroes();renderFeatured();renderBuilds();renderGuides();if(currentHero)openHero(currentHero.id)}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ru'?'en':'ru';applyLang()};
+function heroName(h){return lang==='ru'?h.ru:h.name}
+function renderFeatured(){document.getElementById('featuredHeroes').innerHTML=heroes.slice(0,3).map(h=>heroCard(h)).join('')}
+function heroCard(h){return `<button class="hero-card" onclick="openHero('${h.id}')"><div class="portrait"><span>${h.role.slice(0,1)}</span></div><div class="hero-info"><b>${heroName(h)}</b><small>${h.role} · ${h.lane}</small><span class="tag">${h.difficulty}</span></div></button>`}
+function renderHeroes(){let q=(document.getElementById('heroSearch')?.value||'').toLowerCase();document.getElementById('roleFilters').innerHTML=roles.map(r=>`<button class="chip ${r===role?'active':''}" onclick="role='${r}';renderHeroes()">${r==='All'?(lang==='ru'?'Все':'All'):r}</button>`).join('');let list=heroes.filter(h=>(role==='All'||h.role===role)&&(`${h.name} ${h.ru} ${h.role}`.toLowerCase().includes(q)));document.getElementById('heroGrid').innerHTML=list.length?list.map(heroCard).join(''):`<div class="empty">${T('empty')}</div>`}
+function openHero(id){let h=heroes.find(x=>x.id===id);if(!h)return;currentHero=h;showPage('detail');document.getElementById('heroDetail').innerHTML=`<div class="hero-detail"><div class="big" style="width:76px;height:76px;display:grid;place-items:center;border:1px solid rgba(232,189,104,.65);border-radius:22px;transform:rotate(45deg);margin:8px 0 22px;background:linear-gradient(135deg,#344e70,#17243a);box-shadow:0 0 30px #d8ad6222"><span style="transform:rotate(-45deg);font-size:27px;color:#e8bd68;font-weight:900">${h.role.slice(0,1)}</span></div><div class="eyebrow">${h.role}</div><h2>${heroName(h)}</h2><p class="muted">${h.desc}</p><div class="item-list"><span class="pill">${T('lane')}: ${h.lane}</span><span class="pill">${T('difficulty')}: ${h.difficulty}</span></div></div><div class="content-card"><h4>${T('skills')}</h4><p class="muted">${h.skills}</p></div><div class="content-card"><h4>${T('tips')}</h4><p class="muted">${h.tips}</p></div><div class="content-card"><h4>${T('items')}</h4><div class="item-list">${h.items.map(x=>`<span class="item">${x}</span>`).join('')}</div><p class="muted">${T('spell')}: ${h.spell}<br>${T('emblem')}: ${h.emblem}</p></div><div class="notice">${T('demoNotice')}</div>`}
+function renderBuilds(){document.getElementById('buildList').innerHTML=heroes.slice(0,4).map(h=>`<div class="content-card"><div class="row"><h4>${h.emoji} ${heroName(h)}</h4><span class="pill">${h.role}</span></div><div class="item-list">${h.items.slice(0,4).map(x=>`<span class="item">${x}</span>`).join('')}</div><p class="muted">${T('spell')}: ${h.spell} · ${T('emblem')}: ${h.emblem}</p></div>`).join('')}
+function renderGuides(){let guides=[['EXP Lane','Win lane safely, manage waves, and rotate for Turtle fights.'],['Gold Lane','Prioritize farm, protect your positioning, and scale into late game.'],['Mid Lane','Clear waves efficiently and rotate to support side lanes.'],['Jungle','Track objectives, manage Retribution and coordinate ganks.'],['Roam','Provide vision, protect carries and start fights with your team.']];document.getElementById('guideList').innerHTML=guides.map((g,i)=>`<div class="content-card"><div class="row"><h4>${['01','02','03','04','05'][i]} ${g[0]}</h4><span class="pill">ROLE</span></div><p class="muted">${g[1]}</p></div>`).join('')}
+function createPlayer(){
+ const name=document.getElementById('playerName').value.trim();
+ const tg=document.getElementById('telegramName').value.trim().replace(/^@/,'');
+ if(!name){alert(lang==='ru'?'Введи игровой ник':'Enter your in-game nickname');return}
+ if(tg && !/^[A-Za-z0-9_]{5,32}$/.test(tg)){alert(lang==='ru'?'Проверь Telegram username: 5–32 символа, латинские буквы, цифры и _':'Check Telegram username: 5–32 characters, letters, numbers and underscores');return}
+ const player={name,telegram:tg,rank:document.getElementById('playerRank').value,role:document.getElementById('playerRole').value,server:document.getElementById('playerServer').value,hero:document.getElementById('playerHero').value.trim()};
+ try{localStorage.setItem('mlbbHubPlayer',JSON.stringify(player))}catch(e){}
+ renderPlayer(player);
+}
+function renderPlayer(player){
+ const box=document.getElementById('playerCard');
+ if(!player){box.innerHTML=`<div class="empty">${T('noProfile')}</div>`;return}
+ const safe=value=>String(value||'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const tgLink=player.telegram?`<a href="https://t.me/${encodeURIComponent(player.telegram)}" target="_blank" rel="noopener">✈ ${T('messageTelegram')}</a>`:`<span class="muted">${T('addTelegramHint')}</span>`;
+ box.innerHTML=`<div class="content-card"><div class="row"><h4>${safe(player.name)}</h4><span class="pill">${safe(player.rank)}</span></div><p class="muted">${safe(player.role)} · ${safe(player.server)}</p><p class="muted">${T('mainHeroLabel')}: ${safe(player.hero)}</p><div class="profile-actions">${tgLink}</div><span class="tag">${T('savedOnDevice')}</span></div>`;
+}
+function clearPlayer(){try{localStorage.removeItem('mlbbHubPlayer')}catch(e){}renderPlayer(null)}
+function loadPlayer(){try{const player=JSON.parse(localStorage.getItem('mlbbHubPlayer')||'null');if(player)renderPlayer(player)}catch(e){}}
+function copyScript(){let s=lang==='ru'?'Хочешь лучше играть на этом герое? Вот три вещи, которые нужно знать: его роль, ключевые предметы и главная ошибка новичков. Сохрани гайд и проверь актуальность сборки для текущего патча.':'Want to play this hero better? Here are three things to know: their role, core items, and the biggest beginner mistake. Save this guide and verify the build for the current patch.';if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>alert(lang==='ru'?'Сценарий скопирован':'Script copied'));else alert(s)}
+renderFeatured();renderHeroes();renderBuilds();renderGuides();loadPlayer();
+</script>
+
+<script>
+/* MLBB HUB cloud directory integration.
+   The Edge Function verifies Telegram initData server-side.
+   Never put a Telegram bot token or Supabase service-role key in this file. */
+const MLBB_API = (window.MLBB_CONFIG && window.MLBB_CONFIG.supabaseUrl || '').replace(/\/$/,'') + '/functions/v1/players';
+function cloudReady(){
+  return !!(window.MLBB_CONFIG && window.MLBB_CONFIG.supabaseUrl &&
+    window.MLBB_CONFIG.supabaseAnonKey &&
+    !window.MLBB_CONFIG.supabaseUrl.includes('YOUR_PROJECT'));
+}
+function telegramInitData(){
+  return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.initData : '';
+}
+async function cloudRequest(action, profile){
+  if(!cloudReady()) throw new Error('Добавь Supabase URL и anon key в config.js');
+  const initData=telegramInitData();
+  if(!initData) throw new Error('Открой приложение через Telegram Mini App, а не обычную вкладку браузера.');
+  const response=await fetch(MLBB_API,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':window.MLBB_CONFIG.supabaseAnonKey},
+    body:JSON.stringify({action,initData,profile:profile||null})
+  });
+  const result=await response.json().catch(()=>({error:'Server returned invalid response'}));
+  if(!response.ok) throw new Error(result.error||'Ошибка сервера');
+  return result;
+}
+function teamStatus(message){
+  const el=document.getElementById('directoryStatus');
+  if(el) el.textContent=message;
+}
+function escapeTeam(s){
+  return String(s||'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function createPlayer(){
+  const name=document.getElementById('playerName').value.trim();
+  if(!name){alert(lang==='ru'?'Введи игровой ник':'Enter your in-game nickname');return}
+  const profile={
+    nickname:name.slice(0,24),
+    rank:document.getElementById('playerRank').value,
+    role:document.getElementById('playerRole').value,
+    server:document.getElementById('playerServer').value,
+    hero:document.getElementById('playerHero').value.trim().slice(0,24)
+  };
+  try{
+    teamStatus('Сохраняю профиль в общей базе…');
+    const result=await cloudRequest('upsert',profile);
+    const player={name:result.profile.nickname,telegram:result.profile.telegram_username||'',rank:result.profile.rank,role:result.profile.role,server:result.profile.server,hero:result.profile.hero};
+    renderPlayer(player);
+    teamStatus('Профиль опубликован. Игроки сообщества теперь могут найти тебя.');
+    await loadPlayerDirectory();
+  }catch(e){
+    teamStatus(e.message+' Пока можно открыть приложение в Telegram после настройки проекта.');
+    alert(e.message);
+  }
+}
+async function clearPlayer(){
+  if(!confirm(lang==='ru'?'Удалить свою анкету из общей базы?':'Delete your profile from the shared directory?')) return;
+  try{
+    await cloudRequest('delete');
+    renderPlayer(null);
+    teamStatus('Анкета удалена из общей базы.');
+    await loadPlayerDirectory();
+  }catch(e){teamStatus(e.message);alert(e.message)}
+}
+async function loadPlayerDirectory(){
+  const box=document.getElementById('playerDirectory');
+  if(!box)return;
+  if(!cloudReady()){box.innerHTML='<div class="empty">Сначала подключи Supabase: заполни config.js и разверни Edge Function.</div>';return}
+  try{
+    teamStatus('Загружаю анкеты игроков…');
+    const result=await cloudRequest('list');
+    if(!result.players.length){box.innerHTML='<div class="empty">Пока нет игроков. Создай первую анкету!</div>'}
+    else box.innerHTML=result.players.map(p=>{
+      const username=p.telegram_username ? '@'+escapeTeam(p.telegram_username) : '';
+      const link=p.telegram_username ? `<a href="https://t.me/${encodeURIComponent(p.telegram_username)}" target="_blank" rel="noopener">✈ Написать в Telegram</a>` : '<span class="muted">Telegram username не указан</span>';
+      return `<div class="content-card"><div class="row"><h4>${escapeTeam(p.nickname)}</h4><span class="pill">${escapeTeam(p.rank)}</span></div><p class="muted">${escapeTeam(p.role)} · ${escapeTeam(p.server)}</p><p class="muted">Любимый герой: ${escapeTeam(p.hero)}</p><p class="muted">${username}</p><div class="profile-actions">${link}</div></div>`;
+    }).join('');
+    teamStatus('Общий список обновлён. Показываем до 50 анкет.');
+  }catch(e){teamStatus(e.message);box.innerHTML='<div class="empty">Не удалось загрузить общий список. Проверь настройки и Telegram Mini App.</div>'}
+}
+function loadPlayer(){
+  if(!cloudReady()){
+    try{const p=JSON.parse(localStorage.getItem('mlbbHubPlayer')||'null');if(p)renderPlayer(p)}catch(e){}
+    return;
+  }
+  loadPlayerDirectory();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.Telegram && window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
+  loadPlayerDirectory();
+});
+</script>
+
+</body>
+</html>
